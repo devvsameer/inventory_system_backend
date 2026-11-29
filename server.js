@@ -1,4 +1,4 @@
-//imports
+
 import app from "./app.js"
 
 

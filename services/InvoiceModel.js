@@ -142,15 +142,15 @@ export async function listInvoices({ page, limit, search, from, to }) {
 
   const n = params.length;
   const { rows } = await pool.query(
-    `SELECT i.id, i.invoice_number, i.created_at, i.payment_method,
-            i.subtotal, i.tax_amount, i.total,
-            (SELECT COUNT(*) FROM invoice_items ii WHERE ii.invoice_id = i.id)::int AS items_count
-     FROM invoices i
-     ${where}
-     ORDER BY i.created_at DESC, i.id DESC
-     LIMIT $${n + 1} OFFSET $${n + 2}`,
-    [...params, limit, (page - 1) * limit]
-  );
+  `SELECT id, invoice_number, created_at, payment_method, subtotal, tax_amount, total,
+          (SELECT COUNT(*) FROM invoice_items
+           WHERE invoice_items.invoice_id = invoices.id)::int AS items_count
+   FROM invoices
+   ${where}
+   ORDER BY created_at DESC, id DESC
+   LIMIT $${n + 1} OFFSET $${n + 2}`,
+  [...params, limit, (page - 1) * limit]
+);
   return { rows, total };
 }
 
